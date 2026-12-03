@@ -2305,3 +2305,144 @@ footer a {
     margin-bottom: 23px;
   }
 }
+
+
+/* ===== Subtle private archive invitation on ritual pages ===== */
+.archive-teaser {
+  position: fixed;
+  z-index: 10000;
+  right: 24px;
+  bottom: 24px;
+  width: min(390px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 27px 28px 25px;
+  color: #2f211b;
+  background: rgba(248, 242, 235, 0.98);
+  border: 1px solid rgba(95, 72, 55, 0.18);
+  border-radius: 5px;
+  box-shadow: 0 12px 42px rgba(20, 14, 10, 0.22);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.archive-teaser[hidden],
+.archive-teaser-trigger[hidden] {
+  display: none !important;
+}
+
+.archive-teaser-kicker {
+  margin: 0 34px 9px 0;
+  color: #8b715c;
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.archive-teaser h2 {
+  margin: 0 34px 11px 0;
+  color: #2f211b;
+  font-family: inherit;
+  font-size: clamp(21px, 2.2vw, 25px);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.archive-teaser p {
+  margin: 0 0 19px;
+  color: #67584f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.archive-teaser-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 21px;
+  border: 1px solid rgba(47, 33, 27, 0.2);
+  border-radius: 999px;
+  color: #2f211b;
+  background: rgba(255, 255, 255, 0.48);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.archive-teaser-link:hover {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(47, 33, 27, 0.35);
+}
+
+.archive-teaser-close {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  color: #75665d;
+  background: transparent;
+  font: inherit;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.archive-teaser-trigger {
+  position: fixed;
+  z-index: 9999;
+  right: 18px;
+  bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(47, 33, 27, 0.58);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.archive-teaser-trigger:hover,
+.archive-teaser-trigger:focus-visible {
+  opacity: 1;
+  background: rgba(47, 33, 27, 0.82);
+}
+
+@media (max-width: 600px) {
+  .archive-teaser {
+    right: 14px;
+    bottom: 14px;
+    width: calc(100vw - 28px);
+    padding: 24px 22px 21px;
+  }
+
+  .archive-teaser p {
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .archive-teaser-trigger {
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-teaser,
+  .archive-teaser-link,
+  .archive-teaser-trigger {
+    transition: none;
+  }
+}
