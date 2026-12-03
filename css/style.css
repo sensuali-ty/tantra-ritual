@@ -2312,7 +2312,7 @@ footer a {
   position: fixed;
   z-index: 10000;
   right: 24px;
-  bottom: 24px;
+  bottom: 106px;
   width: min(390px, calc(100vw - 32px));
   box-sizing: border-box;
   padding: 27px 28px 25px;
@@ -2397,7 +2397,7 @@ footer a {
 .archive-teaser-trigger {
   position: fixed;
   z-index: 9999;
-  right: 18px;
+  right: 110px;
   bottom: 16px;
   padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -2421,7 +2421,7 @@ footer a {
 @media (max-width: 600px) {
   .archive-teaser {
     right: 14px;
-    bottom: 14px;
+    bottom: 100px;
     width: calc(100vw - 28px);
     padding: 24px 22px 21px;
   }
@@ -2432,7 +2432,7 @@ footer a {
   }
 
   .archive-teaser-trigger {
-    right: 12px;
+    right: 100px;
     bottom: 12px;
     padding: 7px 10px;
     font-size: 9px;
