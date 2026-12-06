@@ -2194,6 +2194,7 @@ footer a {
   display: flex;
   width: fit-content;
   margin: 26px auto 0;
+  transform: translateY(clamp(48px, 7vh, 72px));
 }
 
 .balance-story-text .balance-story-final {
