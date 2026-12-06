@@ -2190,6 +2190,12 @@ footer a {
   line-height: 1.85;
   margin: 0 0 24px;
 }
+.balance-story-instagram {
+  display: flex;
+  width: fit-content;
+  margin: 28px auto 0;
+}
+
 .balance-story-text .balance-story-final {
   margin-top: clamp(42px, 6vw, 72px);
   margin-bottom: 0;
