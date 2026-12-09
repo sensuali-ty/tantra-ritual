@@ -45,7 +45,13 @@
     .topic-card li { padding:12px 0; border-top:1px solid rgba(75,55,40,.12); color:#5f554e; line-height:1.55; }
     .topic-card li:first-child { border-top:0; padding-top:0; }
     .price-section { position:relative; min-height:610px; display:flex; align-items:center; padding:90px 7%; color:#fff; background:linear-gradient(90deg,rgba(19,15,12,.76),rgba(19,15,12,.35)),url("assets/images/gallery18.jpg") center 42%/cover no-repeat; }
+    .price-section { flex-direction:column; justify-content:center; gap:24px; }
     .price-panel { width:min(850px,100%); margin:0 auto; padding:48px clamp(24px,5vw,60px); background:rgba(22,18,15,.58); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+    .ritual-discount { width:min(850px,100%); margin:0 auto; padding:28px clamp(22px,4vw,42px); background:linear-gradient(115deg,#f6d66e,#f2c45b); color:#34251a; border:1px solid rgba(255,255,255,.72); box-shadow:0 12px 35px rgba(0,0,0,.22); text-align:center; }
+    .ritual-discount h3 { margin:0 0 10px; font:400 clamp(25px,3vw,32px)/1.2 Georgia,serif; color:#38251a; }
+    .ritual-discount p { max-width:700px; margin:0 auto; color:#493326; font-size:15px; line-height:1.6; }
+    .ritual-discount-values { display:flex; justify-content:center; flex-wrap:wrap; gap:14px 38px; margin-top:18px; }
+    .ritual-discount-value { color:#8b2d1c; font:600 clamp(25px,3vw,34px)/1.2 Georgia,serif; white-space:nowrap; }
     .price-panel .consult-heading { color:#fff; margin-bottom:34px; }
     .price-columns { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
     .price-country { text-align:center; }
@@ -189,6 +195,14 @@
               <span class="price-value">70 €</span>
             </div>
           </div>
+        </div>
+      </div>
+      <div class="ritual-discount">
+        <h3>Скидка на тантра-ритуал</h3>
+        <p>Для тех, кто хотя бы один раз был у нас на онлайн-консультации, действует единоразовая персональная скидка на тантра-ритуал в твоём городе или если ты приезжаешь в город, где мы проводим сеансы.</p>
+        <div class="ritual-discount-values">
+          <span class="ritual-discount-value">−1 000 грн в Украине</span>
+          <span class="ritual-discount-value">−20 € в других странах</span>
         </div>
       </div>
     </section>
