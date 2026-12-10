@@ -1,105 +1,569 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171513">
   <title>Tantra Ritual — индивидуальный формат онлайн</title>
-  <meta name="description" content="Онлайн-встречи Tantra Ritual: разговор о близости, отношениях, желаниях и личном опыте с двумя ведущими одновременно.">
+  <meta name="description"
+    content="Онлайн-встречи Tantra Ritual: разговор о близости, отношениях, желаниях и личном опыте с двумя ведущими одновременно.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
-    :root { --ink:#211b17; --muted:#746a62; --paper:#f6f3ef; --cream:#e9dfd4; --gold:#b58a60; --line:rgba(48,36,28,.14); }
-    html { scroll-behavior:smooth; }
-    body.consult-page { margin:0; background:var(--paper); color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif; line-height:1.7; }
-    .consult-page * { box-sizing:border-box; }
-    .consult-header { height:76px; position:relative; z-index:2; display:flex; align-items:center; justify-content:center; padding:0 6%; background:#fff; }
-    .consult-logo { color:var(--ink); text-decoration:none; font-size:22px; letter-spacing:3px; font-weight:600; }
-    .consult-home { position:absolute; right:6%; color:#4b4038; text-decoration:none; font-size:14px; letter-spacing:.04em; }
-    .consult-home:hover { color:var(--gold); }
-    .consult-hero { min-height:600px; position:relative; display:flex; align-items:center; justify-content:center; padding:100px 7%; color:#fff; text-align:center; background:linear-gradient(90deg,rgba(17,14,12,.68),rgba(17,14,12,.28)),url("assets/images/photo_01.jpg") center 42%/cover no-repeat; }
-    .consult-hero-inner { max-width:900px; }
-    .eyebrow { color:#d9b995; font-size:12px; letter-spacing:.25em; text-transform:uppercase; margin-bottom:24px; }
-    .consult-hero h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(42px,6vw,76px); line-height:1.08; letter-spacing:-.025em; margin:0; text-shadow:0 3px 25px rgba(0,0,0,.25); }
-    .consult-hero-rule { width:66px; height:1px; background:#c5a17d; margin:30px auto 0; }
-    .consult-section { padding:96px 7%; }
-    .consult-inner { width:min(1120px,100%); margin:0 auto; }
-    .consult-heading { font:400 clamp(32px,4vw,48px)/1.18 Georgia,serif; text-align:center; margin:0 0 24px; color:#2b211b; }
-    .consult-lead { max-width:800px; margin:0 auto; color:#655a52; text-align:center; font-size:18px; }
-    .consult-video-section { padding:70px 7% 100px; background:#201c19; color:#fff; }
-    .consult-video-section .consult-heading { color:#f5eee7; margin-bottom:38px; }
-    .video-placeholder { width:min(980px,100%); aspect-ratio:16/9; margin:0 auto; background:linear-gradient(145deg,#171412,#302923); border:1px solid rgba(255,255,255,.15); box-shadow:0 24px 65px rgba(0,0,0,.28); }
-    .format-section { background:#fff; }
-    .format-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:48px; }
-    .format-card { padding:30px 32px; border:1px solid var(--line); background:#fbfaf8; }
-    .format-card h3 { font:400 24px/1.25 Georgia,serif; margin:0 0 12px; }
-    .format-card p { color:#6a5f57; margin:0; }
-    .format-note { max-width:860px; margin:34px auto 0; text-align:center; color:#655a52; font-size:17px; }
-    .experience-note { margin:42px auto 0; max-width:850px; text-align:center; color:#75685f; font-size:15px; }
-    .topics-section { background:#eee7df; }
-    .topic-intro { max-width:850px; margin:0 auto 48px; text-align:center; color:#6c6057; }
-    .topic-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
-    .topic-card { background:rgba(255,255,255,.66); border:1px solid rgba(75,55,40,.12); padding:30px 26px 26px; min-height:100%; }
-    .topic-card h3 { font:400 25px/1.25 Georgia,serif; margin:0 0 22px; color:#35271f; }
-    .topic-card ul { padding:0; margin:0; list-style:none; }
-    .topic-card li { padding:12px 0; border-top:1px solid rgba(75,55,40,.12); color:#5f554e; line-height:1.55; }
-    .topic-card li:first-child { border-top:0; padding-top:0; }
-    .price-section { position:relative; min-height:610px; display:flex; align-items:center; padding:90px 7%; color:#fff; background:linear-gradient(90deg,rgba(19,15,12,.76),rgba(19,15,12,.35)),url("assets/images/gallery18.jpg") center 42%/cover no-repeat; }
-    .price-section { flex-direction:column; justify-content:center; gap:24px; }
-    .price-panel { width:min(850px,100%); margin:0 auto; padding:48px clamp(24px,5vw,60px); background:rgba(22,18,15,.58); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
-    .ritual-discount { width:min(850px,100%); margin:0 auto; padding:28px clamp(22px,4vw,42px); background:linear-gradient(115deg,#f6d66e,#f2c45b); color:#34251a; border:1px solid rgba(255,255,255,.72); box-shadow:0 12px 35px rgba(0,0,0,.22); text-align:center; }
-    .ritual-discount h3 { margin:0 0 10px; font:400 clamp(25px,3vw,32px)/1.2 Georgia,serif; color:#38251a; }
-    .ritual-discount p { max-width:700px; margin:0 auto; color:#493326; font-size:15px; line-height:1.6; }
-    .ritual-discount-values { display:flex; justify-content:center; flex-wrap:wrap; gap:14px 38px; margin-top:18px; }
-    .ritual-discount-value { color:#8b2d1c; font:600 clamp(25px,3vw,34px)/1.2 Georgia,serif; white-space:nowrap; }
-    .price-panel .consult-heading { color:#fff; margin-bottom:34px; }
-    .price-columns { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
-    .price-country { text-align:center; }
-    .price-country h3 { margin:0 0 20px; color:#d9b995; font-size:13px; letter-spacing:.18em; text-transform:uppercase; font-weight:500; }
-    .price-item { padding:15px 0; border-top:1px solid rgba(255,255,255,.2); }
-    .price-item:first-of-type { border-top:0; }
-    .price-label { display:block; color:rgba(255,255,255,.78); font-size:15px; }
-    .price-value { display:block; font:400 clamp(32px,4vw,43px)/1.25 Georgia,serif; color:#fff; margin-top:4px; }
-    .price-footnote { text-align:center; color:rgba(255,255,255,.82); margin:30px 0 0; font-size:15px; }
-    .conditions-section { background:#fff; }
-    .conditions-list { max-width:900px; margin:46px auto 0; }
-    .condition { display:grid; grid-template-columns:42px 1fr; gap:18px; padding:22px 0; border-top:1px solid var(--line); color:#5f554e; }
-    .condition:first-child { border-top:0; }
-    .condition-number { color:var(--gold); font:400 22px/1.5 Georgia,serif; }
-    .condition p { margin:0; }
-    .privacy-block { max-width:900px; margin:52px auto 0; padding:34px 38px; background:#f4eee8; border-left:2px solid var(--gold); color:#5c5149; }
-    .privacy-block h3 { font:400 26px/1.25 Georgia,serif; color:#30251e; margin:0 0 14px; }
-    .booking-section { background:#211c18; color:#fff; }
-    .booking-section .consult-heading { color:#f5eee7; }
-    .booking-intro { max-width:760px; margin:0 auto 42px; text-align:center; color:rgba(255,255,255,.72); }
-    .booking-steps { max-width:780px; margin:0 auto; counter-reset:step; }
-    .booking-step { counter-increment:step; display:grid; grid-template-columns:48px 1fr; gap:18px; padding:20px 0; border-top:1px solid rgba(255,255,255,.16); color:rgba(255,255,255,.84); }
-    .booking-step:before { content:counter(step,decimal-leading-zero); color:#d1aa83; font:400 21px Georgia,serif; }
-    .booking-step p { margin:0; }
-    .booking-step strong { color:#fff; font-weight:500; }
-    .booking-cta { display:block; width:fit-content; margin:42px auto 0; padding:16px 34px; background:#c09a74; color:#211a15; text-decoration:none; letter-spacing:.04em; font-size:14px; transition:background .2s ease; }
-    .booking-cta:hover { background:#d4b18d; }
-    .booking-small { text-align:center; margin:18px auto 0; color:rgba(255,255,255,.55); font-size:13px; }
-    .consult-footer { padding:38px 20px; text-align:center; background:#151210; color:rgba(255,255,255,.68); font-size:14px; }
-    .consult-footer a { color:#fff; text-decoration:none; }
+    :root {
+      --ink: #211b17;
+      --muted: #746a62;
+      --paper: #f6f3ef;
+      --cream: #e9dfd4;
+      --gold: #b58a60;
+      --line: rgba(48, 36, 28, .14);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.consult-page {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .consult-page * {
+      box-sizing: border-box;
+    }
+
+    .consult-header {
+      height: 76px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6%;
+      background: #fff;
+    }
+
+    .consult-logo {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 22px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .consult-home {
+      position: absolute;
+      right: 6%;
+      color: #4b4038;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: .04em;
+    }
+
+    .consult-home:hover {
+      color: var(--gold);
+    }
+
+    .consult-hero {
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 7%;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(90deg, rgba(17, 14, 12, .68), rgba(17, 14, 12, .28)), url("assets/images/base-consult.jpg") center 42%/cover no-repeat;
+    }
+
+    .consult-hero-inner {
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      color: #d9b995;
+      font-size: 12px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .consult-hero h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -.025em;
+      margin: 0;
+      text-shadow: 0 3px 25px rgba(0, 0, 0, .25);
+    }
+
+    .consult-hero-rule {
+      width: 66px;
+      height: 1px;
+      background: #c5a17d;
+      margin: 30px auto 0;
+    }
+
+    .consult-section {
+      padding: 96px 7%;
+    }
+
+    .consult-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .consult-heading {
+      font: 400 clamp(32px, 4vw, 48px)/1.18 Georgia, serif;
+      text-align: center;
+      margin: 0 0 24px;
+      color: #2b211b;
+    }
+
+    .consult-lead {
+      max-width: 800px;
+      margin: 0 auto;
+      color: #655a52;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .consult-video-section {
+      padding: 70px 7% 100px;
+      background: #201c19;
+      color: #fff;
+    }
+
+    .consult-video-section .consult-heading {
+      color: #f5eee7;
+      margin-bottom: 38px;
+    }
+
+    .video-placeholder {
+      width: min(980px, 100%);
+      aspect-ratio: 16/9;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #171412, #302923);
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, .28);
+    }
+
+    .format-section {
+      background: #fff;
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .format-card {
+      padding: 30px 32px;
+      border: 1px solid var(--line);
+      background: #fbfaf8;
+    }
+
+    .format-card h3 {
+      font: 400 24px/1.25 Georgia, serif;
+      margin: 0 0 12px;
+    }
+
+    .format-card p {
+      color: #6a5f57;
+      margin: 0;
+    }
+
+    .format-note {
+      max-width: 860px;
+      margin: 34px auto 0;
+      text-align: center;
+      color: #655a52;
+      font-size: 17px;
+    }
+
+    .experience-note {
+      margin: 42px auto 0;
+      max-width: 850px;
+      text-align: center;
+      color: #75685f;
+      font-size: 15px;
+    }
+
+    .topics-section {
+      background: #eee7df;
+    }
+
+    .topic-intro {
+      max-width: 850px;
+      margin: 0 auto 48px;
+      text-align: center;
+      color: #6c6057;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .topic-card {
+      background: rgba(255, 255, 255, .66);
+      border: 1px solid rgba(75, 55, 40, .12);
+      padding: 30px 26px 26px;
+      min-height: 100%;
+    }
+
+    .topic-card h3 {
+      font: 400 25px/1.25 Georgia, serif;
+      margin: 0 0 22px;
+      color: #35271f;
+    }
+
+    .topic-card ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .topic-card li {
+      padding: 12px 0;
+      border-top: 1px solid rgba(75, 55, 40, .12);
+      color: #5f554e;
+      line-height: 1.55;
+    }
+
+    .topic-card li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .price-section {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      padding: 90px 7%;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(19, 15, 12, .76), rgba(19, 15, 12, .35)), url("assets/images/base-consult.jpg") center 42%/cover no-repeat;
+    }
+
+    .price-section {
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .price-panel {
+      width: min(850px, 100%);
+      margin: 0 auto;
+      padding: 48px clamp(24px, 5vw, 60px);
+      background: rgba(22, 18, 15, .58);
+      border: 1px solid rgba(255, 255, 255, .25);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .ritual-discount {
+      width: min(850px, 100%);
+      margin: 0 auto;
+      padding: 28px clamp(22px, 4vw, 42px);
+      background: linear-gradient(115deg, #f6d66e, #f2c45b);
+      color: #34251a;
+      border: 1px solid rgba(255, 255, 255, .72);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+      text-align: center;
+    }
+
+    .ritual-discount h3 {
+      margin: 0 0 10px;
+      font: 400 clamp(25px, 3vw, 32px)/1.2 Georgia, serif;
+      color: #38251a;
+    }
+
+    .ritual-discount p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #493326;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .ritual-discount-values {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 38px;
+      margin-top: 18px;
+    }
+
+    .ritual-discount-value {
+      color: #8b2d1c;
+      font: 600 clamp(25px, 3vw, 34px)/1.2 Georgia, serif;
+      white-space: nowrap;
+    }
+
+    .price-panel .consult-heading {
+      color: #fff;
+      margin-bottom: 34px;
+    }
+
+    .price-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .price-country {
+      text-align: center;
+    }
+
+    .price-country h3 {
+      margin: 0 0 20px;
+      color: #d9b995;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .price-item {
+      padding: 15px 0;
+      border-top: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .price-item:first-of-type {
+      border-top: 0;
+    }
+
+    .price-label {
+      display: block;
+      color: rgba(255, 255, 255, .78);
+      font-size: 15px;
+    }
+
+    .price-value {
+      display: block;
+      font: 400 clamp(32px, 4vw, 43px)/1.25 Georgia, serif;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .price-footnote {
+      text-align: center;
+      color: rgba(255, 255, 255, .82);
+      margin: 30px 0 0;
+      font-size: 15px;
+    }
+
+    .conditions-section {
+      background: #fff;
+    }
+
+    .conditions-list {
+      max-width: 900px;
+      margin: 46px auto 0;
+    }
+
+    .condition {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: #5f554e;
+    }
+
+    .condition:first-child {
+      border-top: 0;
+    }
+
+    .condition-number {
+      color: var(--gold);
+      font: 400 22px/1.5 Georgia, serif;
+    }
+
+    .condition p {
+      margin: 0;
+    }
+
+    .privacy-block {
+      max-width: 900px;
+      margin: 52px auto 0;
+      padding: 34px 38px;
+      background: #f4eee8;
+      border-left: 2px solid var(--gold);
+      color: #5c5149;
+    }
+
+    .privacy-block h3 {
+      font: 400 26px/1.25 Georgia, serif;
+      color: #30251e;
+      margin: 0 0 14px;
+    }
+
+    .booking-section {
+      background: #211c18;
+      color: #fff;
+    }
+
+    .booking-section .consult-heading {
+      color: #f5eee7;
+    }
+
+    .booking-intro {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .booking-steps {
+      max-width: 780px;
+      margin: 0 auto;
+      counter-reset: step;
+    }
+
+    .booking-step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      color: rgba(255, 255, 255, .84);
+    }
+
+    .booking-step:before {
+      content: counter(step, decimal-leading-zero);
+      color: #d1aa83;
+      font: 400 21px Georgia, serif;
+    }
+
+    .booking-step p {
+      margin: 0;
+    }
+
+    .booking-step strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .booking-cta {
+      display: block;
+      width: fit-content;
+      margin: 42px auto 0;
+      padding: 16px 34px;
+      background: #c09a74;
+      color: #211a15;
+      text-decoration: none;
+      letter-spacing: .04em;
+      font-size: 14px;
+      transition: background .2s ease;
+    }
+
+    .booking-cta:hover {
+      background: #d4b18d;
+    }
+
+    .booking-small {
+      text-align: center;
+      margin: 18px auto 0;
+      color: rgba(255, 255, 255, .55);
+      font-size: 13px;
+    }
+
+    .consult-footer {
+      padding: 38px 20px;
+      text-align: center;
+      background: #151210;
+      color: rgba(255, 255, 255, .68);
+      font-size: 14px;
+    }
+
+    .consult-footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+
     @media(max-width:800px) {
-      .consult-header { height:68px; }
-      .consult-logo { font-size:18px; letter-spacing:2px; }
-      .consult-home { right:5%; font-size:12px; }
-      .consult-hero { min-height:520px; padding:85px 7%; background-position:55% center; }
-      .consult-section { padding:72px 6%; }
-      .consult-video-section { padding:62px 6% 76px; }
-      .format-grid { grid-template-columns:1fr; gap:14px; margin-top:34px; }
-      .topic-grid { grid-template-columns:1fr; gap:14px; }
-      .topic-card { padding:26px 24px; }
-      .price-section { min-height:0; padding:70px 6%; background-position:58% center; }
-      .price-panel { padding:34px 22px; }
-      .price-columns { grid-template-columns:1fr; gap:28px; }
-      .condition { grid-template-columns:32px 1fr; gap:12px; }
-      .privacy-block { padding:26px 22px; }
+      .consult-header {
+        height: 68px;
+      }
+
+      .consult-logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+
+      .consult-home {
+        right: 5%;
+        font-size: 12px;
+      }
+
+      .consult-hero {
+        min-height: 520px;
+        padding: 85px 7%;
+        background-position: 55% center;
+      }
+
+      .consult-section {
+        padding: 72px 6%;
+      }
+
+      .consult-video-section {
+        padding: 62px 6% 76px;
+      }
+
+      .format-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .topic-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .topic-card {
+        padding: 26px 24px;
+      }
+
+      .price-section {
+        min-height: 0;
+        padding: 70px 6%;
+        background-position: 58% center;
+      }
+
+      .price-panel {
+        padding: 34px 22px;
+      }
+
+      .price-columns {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .condition {
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+      }
+
+      .privacy-block {
+        padding: 26px 22px;
+      }
     }
   </style>
 </head>
+
 <body class="consult-page">
   <header class="consult-header">
     <a class="consult-logo" href="index.html">Tantra Ritual</a>
@@ -109,9 +573,9 @@
   <main>
     <section class="consult-hero">
       <div class="consult-hero-inner">
-        <div class="eyebrow">Tantra Ritual · online</div>
-        <h1>Индивидуальная<br>онлайн-консультация</h1>
-        <div class="consult-hero-rule"></div>
+        <div class="eyebrow">videocall · online</div>
+        <h1>Онлайн консультация</h1>
+        <div class="consult-hero-rule">Ты+мы</div>
       </div>
     </section>
 
@@ -125,9 +589,12 @@
     <section class="consult-section format-section">
       <div class="consult-inner">
         <h2 class="consult-heading">Как проходит</h2>
-        <p class="consult-lead">Встречаемся втроём в Zoom: ты и мы обе. Можно обращаться к каждой из нас и услышать две точки зрения.</p>
-        <p class="format-note">Первая встреча — 90 минут, последующие — 60 минут. Можно прийти с конкретным вопросом или просто поговорить о том, что тебя волнует, даже если пока сложно сформулировать запрос.</p>
-        <p class="experience-note">Встречаемся в формате «ты + мы». У нас многолетний и практический опыт работы с телом, сексуальностью и практиками телесно-ориентированного подхода.</p>
+        <p class="consult-lead">Встречаемся втроём в Zoom: ты и мы обе. Можно обращаться к каждой из нас и услышать две
+          точки зрения.</p>
+        <p class="format-note">Первая встреча — 90 минут, последующие — 60 минут. Можно прийти с конкретным вопросом или
+          просто поговорить о том, что тебя волнует, даже если пока сложно сформулировать запрос.</p>
+        <p class="experience-note">Встречаемся в формате «ты + мы». У нас многолетний и практический опыт работы с
+          телом, сексуальностью и практиками телесно-ориентированного подхода.</p>
       </div>
     </section>
 
@@ -199,7 +666,8 @@
       </div>
       <div class="ritual-discount">
         <h3>Скидка на тантра-ритуал</h3>
-        <p>Для тех, кто хотя бы один раз был у нас на онлайн-консультации, действует единоразовая персональная скидка на тантра-ритуал в твоём городе или если ты приезжаешь в город, где мы проводим сеансы.</p>
+        <p>Для тех, кто хотя бы один раз был у нас на онлайн-консультации, действует единоразовая персональная скидка на
+          тантра-ритуал в твоём городе или если ты приезжаешь в город, где мы проводим сеансы.</p>
         <div class="ritual-discount-values">
           <span class="ritual-discount-value">−1 000 грн в Украине</span>
           <span class="ritual-discount-value">−20 € в других странах</span>
@@ -211,16 +679,35 @@
       <div class="consult-inner">
         <h2 class="consult-heading">Условия</h2>
         <div class="conditions-list">
-          <div class="condition"><span class="condition-number">01</span><p>Встречаемся по видеосвязи в Zoom. Камера должна быть включена, необходимо быть в одежде: если ты находишься топлес, встреча не продолжается.</p></div>
-          <div class="condition"><span class="condition-number">02</span><p>Подключиться можно из любого удобного места, в том числе из автомобиля, при условии хорошего освещения.</p></div>
-          <div class="condition"><span class="condition-number">03</span><p>Перенести встречу можно не позднее, чем за два часа до начала.</p></div>
-          <div class="condition"><span class="condition-number">04</span><p>Ты можешь задавать нам вопросы, но мы оставляем за собой право не отвечать на те, которые считаем слишком личными.</p></div>
-          <div class="condition"><span class="condition-number">05</span><p>Время фиксируется после полной оплаты. Также мы отправляем мини-анкету, которую нужно заполнить до встречи.</p></div>
-          <div class="condition"><span class="condition-number">06</span><p>При опоздании время не продлевается, но ты можешь подключиться на протяжении всего оплаченного тобой времени. Если возникли проблемы с подключением, сразу напиши нам — найдём решение.</p></div>
+          <div class="condition"><span class="condition-number">01</span>
+            <p>Встречаемся по видеосвязи в Zoom. Камера должна быть включена, необходимо быть в одежде: если ты
+              находишься топлес, встреча не продолжается.</p>
+          </div>
+          <div class="condition"><span class="condition-number">02</span>
+            <p>Подключиться можно из любого удобного места, в том числе из автомобиля, при условии хорошего освещения.
+            </p>
+          </div>
+          <div class="condition"><span class="condition-number">03</span>
+            <p>Перенести встречу можно не позднее, чем за два часа до начала.</p>
+          </div>
+          <div class="condition"><span class="condition-number">04</span>
+            <p>Ты можешь задавать нам вопросы, но мы оставляем за собой право не отвечать на те, которые считаем слишком
+              личными.</p>
+          </div>
+          <div class="condition"><span class="condition-number">05</span>
+            <p>Время фиксируется после полной оплаты. Также мы отправляем мини-анкету, которую нужно заполнить до
+              встречи.</p>
+          </div>
+          <div class="condition"><span class="condition-number">06</span>
+            <p>При опоздании время не продлевается, но ты можешь подключиться на протяжении всего оплаченного тобой
+              времени. Если возникли проблемы с подключением, сразу напиши нам — найдём решение.</p>
+          </div>
         </div>
         <div class="privacy-block">
           <h3>Личное остаётся личным</h3>
-          <p>Всё, чем ты делишься с нами, остаётся между нами: мы не распространяем личную информацию и не передаём её другим людям. Рассчитываем на такое же уважительное отношение к личным историям, которыми делимся с тобой.</p>
+          <p>Всё, чем ты делишься с нами, остаётся между нами: мы не распространяем личную информацию и не передаём её
+            другим людям. Рассчитываем на такое же уважительное отношение к личным историям, которыми делимся с тобой.
+          </p>
         </div>
       </div>
     </section>
@@ -229,9 +716,16 @@
       <div class="consult-inner">
         <h2 class="consult-heading">Как записаться</h2>
         <div class="booking-steps">
-          <div class="booking-step"><p><strong>Напиши нам.</strong> Для этого достаточно нажать на кнопку ниже.</p></div>
-          <div class="booking-step"><p><strong>Внеси полную оплату.</strong> Мы отправим реквизиты, а после поступления оплаты закрепим за тобой выбранное время.</p></div>
-          <div class="booking-step"><p><strong>Заполни мини-анкету.</strong> Мы отправим её после оплаты.</p></div>
+          <div class="booking-step">
+            <p><strong>Напиши нам.</strong> Для этого достаточно нажать на кнопку ниже.</p>
+          </div>
+          <div class="booking-step">
+            <p><strong>Внеси полную оплату.</strong> Мы отправим реквизиты, а после поступления оплаты закрепим за тобой
+              выбранное время.</p>
+          </div>
+          <div class="booking-step">
+            <p><strong>Заполни мини-анкету.</strong> Мы отправим её после оплаты.</p>
+          </div>
         </div>
         <a class="booking-cta" href="https://t.me/tantraritual" target="_blank" rel="noopener">Записаться в Telegram</a>
       </div>
@@ -244,4 +738,5 @@
     <p><a href="index.html">На главную</a></p>
   </footer>
 </body>
+
 </html>
