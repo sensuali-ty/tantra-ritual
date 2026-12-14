@@ -55,6 +55,30 @@
       font-weight: 600;
     }
 
+    .consult-language {
+      position: absolute;
+      left: 6%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 7px 11px;
+      border: 1px solid rgba(75, 64, 56, .28);
+      border-radius: 2px;
+      color: #4b4038;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .consult-language:hover {
+      color: #fff;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
     .consult-home {
       position: absolute;
       right: 6%;
@@ -540,6 +564,7 @@
 
 <body class="consult-page">
   <header class="consult-header">
+    <a class="consult-language" href="consultation.html" lang="ru" aria-label="Русская версия">RU</a>
     <a class="consult-logo" href="index_ua.html">Tantra Ritual</a>
     <a class="consult-home" href="index_ua.html">На головну</a>
   </header>
