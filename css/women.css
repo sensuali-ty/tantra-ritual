@@ -2441,6 +2441,26 @@ body.ritual-page .editorial-text.session-note p:nth-of-type(4) {
   border-top: 1px solid rgba(82, 61, 44, 0.16);
 }
 
+body.ritual-page .editorial-text.session-note .expectation-note {
+  margin-top: 10px;
+  padding: 13px 20px;
+  border: 1px solid rgba(82, 61, 44, 0.16);
+  border-radius: 3px;
+}
+
+body.ritual-page .editorial-text.session-note .expectation-note p {
+  padding: 0;
+  border: 0;
+}
+
+body.ritual-page .editorial-text.session-note .expectation-note p:last-child {
+  border: 0;
+}
+
+body.ritual-page .editorial-text.session-note .expectation-note p + p {
+  margin-top: 8px;
+}
+
 @media (max-width: 768px) {
   body.ritual-page .editorial-text.session-note {
     width: 100%;
