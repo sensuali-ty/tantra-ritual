@@ -2379,12 +2379,21 @@ body.ritual-page #rules .rule:last-child {
   border-bottom: 1px solid rgba(82, 61, 44, 0.16);
 }
 body.ritual-page #rules .rule.strong {
+  position: relative;
   margin: 12px 0;
   padding: 18px 20px;
   border: 1px solid rgba(157, 119, 78, 0.22);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.42);
   color: #6e4b2e;
+}
+body.ritual-page #rules .rule.strong::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(82, 61, 44, 0.16);
 }
 @media (max-width: 768px) {
   body.ritual-page #rules.rules {
