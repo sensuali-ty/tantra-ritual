@@ -2409,44 +2409,48 @@ body.ritual-page #rules .rule.strong {
 }
 
 
-/* Compact explanatory text beneath the ritual stages */
+/* Session information styled like the booking rules */
 body.ritual-page .editorial-text.session-note {
-  max-width: 790px;
+  max-width: 680px;
   margin: 20px auto 0;
+  padding: 4px 0;
 }
 
 body.ritual-page .editorial-text.session-note p {
-  max-width: 790px;
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
+  max-width: 680px;
+  margin: 0;
+  padding: 13px 20px;
+  border-top: 1px solid rgba(82, 61, 44, 0.16);
   text-align: left;
-  font-size: clamp(14px, 1.08vw, 16px);
-  line-height: 1.52;
-  color: #403832;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(44, 36, 30, 0.88);
+}
+
+body.ritual-page .editorial-text.session-note p:last-child {
+  border-bottom: 1px solid rgba(82, 61, 44, 0.16);
 }
 
 body.ritual-page .editorial-text.session-note p strong {
   font-weight: 600;
-  color: #30271f;
+  color: rgba(44, 36, 30, 0.94);
 }
 
 body.ritual-page .editorial-text.session-note p:nth-of-type(4) {
-  margin-top: 13px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(82, 61, 44, 0.16);
 }
 
-body.ritual-page .editorial-text.session-note p:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 980px) {
+@media (max-width: 768px) {
   body.ritual-page .editorial-text.session-note {
+    width: 100%;
+    max-width: none;
     margin-top: 16px;
   }
 
   body.ritual-page .editorial-text.session-note p {
-    margin-bottom: 7px;
-    font-size: 14px;
-    line-height: 1.5;
+    padding: 12px 4px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 }
