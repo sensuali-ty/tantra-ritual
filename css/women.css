@@ -2449,16 +2449,10 @@ body.ritual-page .editorial-text.session-note .expectation-note {
 }
 
 body.ritual-page .editorial-text.session-note .expectation-note p {
-  padding: 0;
-  border: 0;
-}
-
-body.ritual-page .editorial-text.session-note .expectation-note p:last-child {
-  border: 0;
-}
-
-body.ritual-page .editorial-text.session-note .expectation-note p + p {
-  margin-top: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  line-height: inherit;
 }
 
 @media (max-width: 768px) {
