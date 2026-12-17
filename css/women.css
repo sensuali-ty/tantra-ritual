@@ -2146,3 +2146,17 @@ footer a:hover {
     letter-spacing: 0.04em;
   }
 }
+
+
+/* Orientation section: tighter transition from the previous block, with clear space below the photo */
+.orientation-section {
+  margin-top: -75px;
+  padding: 45px 0 130px;
+}
+
+@media (max-width: 980px) {
+  .orientation-section {
+    margin-top: -45px;
+    padding: 40px 0 90px;
+  }
+}
