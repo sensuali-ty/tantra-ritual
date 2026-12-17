@@ -2325,3 +2325,85 @@ body.ritual-page .program-points strong {
 }
 
 
+
+
+/* ===== WOMEN RITUAL: BOOKING CONDITIONS ===== */
+body.ritual-page #rules.rules {
+  padding: 76px 8%;
+  background: linear-gradient(180deg, #f5f0e9 0%, #ebe3d9 100%);
+  color: #2c241e;
+}
+body.ritual-page #rules .rules-grid {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(36px, 7vw, 100px);
+  align-items: start;
+}
+body.ritual-page #rules .rules-main {
+  position: sticky;
+  top: 40px;
+}
+body.ritual-page #rules .rules-main h2 {
+  max-width: 360px;
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 3.8vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: #49382b;
+}
+body.ritual-page #rules .rules-list {
+  max-width: 680px;
+  padding: 4px 0;
+}
+body.ritual-page #rules .rule {
+  padding: 17px 20px;
+  border-top: 1px solid rgba(82, 61, 44, 0.16);
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(44, 36, 30, 0.88);
+}
+body.ritual-page #rules .rule:last-child {
+  border-bottom: 1px solid rgba(82, 61, 44, 0.16);
+}
+body.ritual-page #rules .rule.strong {
+  margin: 12px 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(157, 119, 78, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+  color: #6e4b2e;
+}
+@media (max-width: 768px) {
+  body.ritual-page #rules.rules {
+    padding: 58px 20px 64px;
+  }
+  body.ritual-page #rules .rules-grid {
+    display: block;
+  }
+  body.ritual-page #rules .rules-main {
+    position: static;
+    margin-bottom: 28px;
+  }
+  body.ritual-page #rules .rules-main h2 {
+    max-width: 100%;
+    font-size: clamp(34px, 10vw, 44px);
+    line-height: 1.08;
+  }
+  body.ritual-page #rules .rules-list {
+    width: 100%;
+    max-width: none;
+  }
+  body.ritual-page #rules .rule {
+    padding: 15px 4px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  body.ritual-page #rules .rule.strong {
+    padding: 16px 14px;
+  }
+}
