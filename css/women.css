@@ -2160,3 +2160,78 @@ footer a:hover {
     padding: 40px 0 90px;
   }
 }
+
+
+/* MATCH MALE RITUAL PROGRAM DETAILS ON WOMEN'S RITUAL PAGES */
+body.ritual-page .program-details {
+  padding: 90px 8%;
+  background: linear-gradient(180deg, #f6f1ea 0%, #efe7dc 100%);
+}
+body.ritual-page .program-details-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+body.ritual-page .program-details-title {
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(40, 28, 20, 0.45);
+  margin-bottom: 42px;
+  font-weight: 400;
+}
+body.ritual-page .program-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  text-align: left;
+  align-items: initial;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(33, 24, 18, 0.86);
+}
+body.ritual-page .program-points > div {
+  position: relative;
+  height: auto;
+  padding: 19px 20px 19px 52px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(70, 42, 28, 0.08);
+  color: rgba(33, 24, 18, 0.86);
+  font-size: 17px;
+  line-height: 1.55;
+  box-shadow: 0 18px 45px rgba(49, 28, 18, 0.06);
+  transition: none;
+}
+body.ritual-page .program-points > div:hover {
+  transform: none;
+  box-shadow: 0 18px 45px rgba(49, 28, 18, 0.06);
+}
+body.ritual-page .program-points > div::before {
+  content: '✓';
+  position: absolute;
+  left: 20px;
+  top: 19px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(191, 128, 60, 0.15);
+  color: #7a5228;
+  font-size: 13px;
+}
+body.ritual-page .program-points strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  margin: 0;
+  color: inherit;
+}
+@media (max-width: 900px) {
+  body.ritual-page .program-details { padding: 70px 20px; }
+  body.ritual-page .program-points { grid-template-columns: 1fr; gap: 14px; }
+  body.ritual-page .program-points > div { padding: 18px 18px 18px 48px; font-size: 16px; }
+}
