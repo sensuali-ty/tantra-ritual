@@ -2407,3 +2407,46 @@ body.ritual-page #rules .rule.strong {
     padding: 16px 14px;
   }
 }
+
+
+/* Compact explanatory text beneath the ritual stages */
+body.ritual-page .editorial-text.session-note {
+  max-width: 790px;
+  margin: 20px auto 0;
+}
+
+body.ritual-page .editorial-text.session-note p {
+  max-width: 790px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-size: clamp(14px, 1.08vw, 16px);
+  line-height: 1.52;
+  color: #403832;
+}
+
+body.ritual-page .editorial-text.session-note p strong {
+  font-weight: 600;
+  color: #30271f;
+}
+
+body.ritual-page .editorial-text.session-note p:nth-of-type(4) {
+  margin-top: 13px;
+}
+
+body.ritual-page .editorial-text.session-note p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 980px) {
+  body.ritual-page .editorial-text.session-note {
+    margin-top: 16px;
+  }
+
+  body.ritual-page .editorial-text.session-note p {
+    margin-bottom: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
