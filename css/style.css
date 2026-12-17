@@ -2455,13 +2455,13 @@ footer a {
 }
 
 
-/* Emphasized boundary note — matching the women's ritual page */
+/* Highlighted boundary note — warm orange-gold frame */
 #rules .rule.strong {
   margin: 12px 0;
   padding: 18px 20px;
-  border: 1px solid rgba(157, 119, 78, 0.22);
+  border: 1px solid rgba(190, 126, 55, 0.58);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 248, 238, 0.68);
   color: #6e4b2e;
 }
 @media (max-width: 768px) {
