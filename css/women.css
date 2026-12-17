@@ -1558,6 +1558,14 @@ footer a:hover {
   font-style: normal;
 }
 
+.editorial-text.compact-bio h2.ice-final {
+  max-width: none;
+  margin: 55px 0 34px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
 .ice-final {
   margin-top: 55px;
 
