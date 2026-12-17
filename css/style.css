@@ -2457,12 +2457,21 @@ footer a {
 
 /* Highlighted boundary note — warm orange-gold frame */
 #rules .rule.strong {
+  position: relative;
   margin: 12px 0;
   padding: 18px 20px;
   border: 1px solid rgba(190, 126, 55, 0.58);
   border-radius: 12px;
   background: rgba(255, 248, 238, 0.68);
   color: #6e4b2e;
+}
+#rules .rule.strong::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
 }
 @media (max-width: 768px) {
   #rules .rule.strong {
