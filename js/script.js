@@ -467,7 +467,7 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
     preview.removeAttribute('controls');
     preview.setAttribute('tabindex', '-1');
     preview.setAttribute('aria-hidden', 'true');
-    preview.preload = 'none';
+    preview.preload = 'metadata';
     preview.pause();
 
     const playButton = document.createElement('button');
