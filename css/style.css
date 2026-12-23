@@ -2478,3 +2478,116 @@ footer a {
     padding: 16px 14px;
   }
 }
+
+
+/* ===== PORTRAIT VIDEO CAROUSEL — RITUAL PAGES ===== */
+.ritual-video-gallery {
+  padding: clamp(72px, 8vw, 112px) 0;
+  background: #f6f3ee;
+  color: #2d2926;
+  overflow: hidden;
+}
+.ritual-video-gallery-inner {
+  width: min(1280px, 92vw);
+  margin: 0 auto;
+}
+.ritual-video-gallery-heading {
+  text-align: center;
+  margin: 0 auto 38px;
+}
+.ritual-video-gallery-kicker {
+  margin-bottom: 14px;
+  color: #9a795b;
+  font-size: 10px;
+  letter-spacing: .24em;
+}
+.ritual-video-gallery-heading h2 {
+  margin: 0;
+  color: #2d2926;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.ritual-video-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ritual-video-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px max(5px, calc((100% - 290px) / 2)) 20px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ritual-video-track::-webkit-scrollbar { display: none; }
+.ritual-video-card {
+  flex: 0 0 290px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #211c18;
+  scroll-snap-align: center;
+  box-shadow: 0 18px 42px rgba(42, 30, 21, .14);
+}
+.ritual-video-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #171411;
+}
+.ritual-video-arrow {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(76, 58, 43, .24);
+  border-radius: 50%;
+  color: #514235;
+  background: rgba(255,255,255,.65);
+  font: inherit;
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+}
+.ritual-video-arrow:hover { background: #fff; }
+.ritual-video-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 370px;
+  margin: 3px auto 0;
+  color: #8a7868;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.ritual-video-count { font-variant-numeric: tabular-nums; }
+.ritual-video-hint { text-transform: uppercase; font-size: 9px; }
+@media (max-width: 700px) {
+  .ritual-video-gallery { padding: 68px 0 76px; }
+  .ritual-video-gallery-inner { width: 100%; }
+  .ritual-video-gallery-heading { padding: 0 20px; margin-bottom: 26px; }
+  .ritual-video-carousel { gap: 0; }
+  .ritual-video-track {
+    gap: 14px;
+    padding: 8px 11vw 18px;
+  }
+  .ritual-video-card {
+    flex-basis: 78vw;
+    max-width: 340px;
+    border-radius: 12px;
+  }
+  .ritual-video-arrow { display: none; }
+  .ritual-video-footer { width: 78vw; max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritual-video-track { scroll-behavior: auto; }
+}
