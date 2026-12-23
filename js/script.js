@@ -467,28 +467,10 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
     preview.removeAttribute('controls');
     preview.setAttribute('tabindex', '-1');
     preview.setAttribute('aria-hidden', 'true');
-    preview.preload = 'auto';
+    preview.preload = 'metadata';
     preview.muted = true;
     preview.playsInline = true;
     preview.pause();
-
-    // Load and decode a visible frame from later in the clip for the thumbnail.
-    const seekPreviewFrame = () => {
-      if (!Number.isFinite(preview.duration) || preview.duration <= 0) return;
-      const previewTime = Math.min(8, Math.max(0, preview.duration * 0.7));
-      const stopOnFrame = () => {
-        preview.pause();
-        preview.removeEventListener('seeked', stopOnFrame);
-      };
-      preview.addEventListener('seeked', stopOnFrame);
-      try {
-        preview.currentTime = previewTime;
-      } catch (_) {
-        preview.removeEventListener('seeked', stopOnFrame);
-      }
-    };
-    preview.addEventListener('loadedmetadata', seekPreviewFrame, { once: true });
-    if (preview.readyState >= 1) seekPreviewFrame();
 
     const playButton = document.createElement('button');
     playButton.className = 'ritual-video-play';
