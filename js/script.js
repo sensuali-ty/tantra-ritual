@@ -470,6 +470,15 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
     preview.preload = 'metadata';
     preview.pause();
 
+    // Use a later frame for the gallery thumbnail instead of the often-black opening frame.
+    const seekPreviewFrame = () => {
+      if (!Number.isFinite(preview.duration) || preview.duration <= 0) return;
+      const previewTime = Math.min(7, Math.max(0, preview.duration - 0.15));
+      try { preview.currentTime = previewTime; } catch (_) {}
+    };
+    preview.addEventListener('loadedmetadata', seekPreviewFrame, { once: true });
+    if (preview.readyState >= 1) seekPreviewFrame();
+
     const playButton = document.createElement('button');
     playButton.className = 'ritual-video-play';
     playButton.type = 'button';
