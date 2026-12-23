@@ -2505,14 +2505,14 @@ footer a {
 }
 .ritual-video-track::-webkit-scrollbar { display: none; }
 .ritual-video-card {
-  position: relative; display: block; flex: 0 0 180px !important;
-  width: 180px; height: 320px; min-width: 0; overflow: hidden;
-  border-radius: 12px; background: #211c18; scroll-snap-align: center;
+  position: relative; display: block; flex: 0 0 220px !important;
+  width: 220px; height: 391px; min-width: 0; overflow: hidden;
+  border-radius: 12px; background: transparent; scroll-snap-align: center;
   box-shadow: 0 10px 26px rgba(42, 30, 21, .12); cursor: pointer;
 }
 .ritual-video-card video {
-  display: block; width: 100%; height: 100%; object-fit: contain;
-  background: #171411; pointer-events: none;
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  background: transparent; pointer-events: none;
 }
 .ritual-video-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -2540,7 +2540,7 @@ footer a {
   .ritual-video-gallery-heading h2 { font-size: 27px; }
   .ritual-video-carousel { display: block; padding: 0 38px; }
   .ritual-video-track { gap: 12px; padding: 4px 4px 12px; }
-  .ritual-video-card { flex-basis: 142px !important; width: 142px; height: 252px; border-radius: 10px; }
+  .ritual-video-card { flex-basis: 200px !important; width: 200px; height: 356px; border-radius: 10px; }
   .ritual-video-arrow {
     position: absolute; top: 50%; transform: translateY(-50%);
     width: 34px; height: 42px; border-radius: 10px; font-size: 25px;
