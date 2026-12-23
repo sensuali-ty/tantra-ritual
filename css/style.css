@@ -2568,18 +2568,6 @@ footer a {
   transition: background .2s ease, opacity .2s ease;
 }
 .ritual-video-arrow:hover { background: #fff; }
-.ritual-video-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 390px;
-  margin: 2px auto 0;
-  color: #8a7868;
-  font-size: 10px;
-  letter-spacing: .08em;
-}
-.ritual-video-count { font-variant-numeric: tabular-nums; }
-.ritual-video-hint { text-transform: uppercase; font-size: 9px; }
 @media (max-width: 700px) {
   .ritual-video-gallery { padding: 36px 0 40px; }
   .ritual-video-gallery-inner { width: 100%; }
@@ -2599,9 +2587,79 @@ footer a {
     height: 278px;
     border-radius: 10px;
   }
-  .ritual-video-arrow { display: none; }
-  .ritual-video-footer { width: calc(100% - 36px); max-width: 320px; }
-}
+  .ritual-video-arrow { display: none; }}
 @media (prefers-reduced-motion: reduce) {
   .ritual-video-track { scroll-behavior: auto; }
+}
+
+
+/* ===== RITUAL VIDEO VIEWER ===== */
+.ritual-video-card video { cursor: pointer; }
+.ritual-video-viewer[hidden] { display: none !important; }
+.ritual-video-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 76px;
+  background: rgba(8, 7, 6, .96);
+  box-sizing: border-box;
+}
+.ritual-video-viewer-video {
+  display: block;
+}
+.ritual-viewer-video {
+  display: block;
+  max-width: min(82vw, 720px);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #080706;
+}
+.ritual-viewer-close,
+.ritual-viewer-arrow {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ritual-viewer-close {
+  top: 20px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+}
+.ritual-viewer-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 64px;
+  border-radius: 999px;
+  font-size: 42px;
+  line-height: 1;
+}
+.ritual-viewer-prev { left: 18px; }
+.ritual-viewer-next { right: 18px; }
+.ritual-viewer-close:hover,
+.ritual-viewer-arrow:hover { background: rgba(255,255,255,.24); }
+@media (max-width: 700px) {
+  .ritual-video-viewer { padding: 64px 48px; }
+  .ritual-viewer-video { max-width: 100%; max-height: 78vh; width: 100%; }
+  .ritual-viewer-close { top: 12px; right: 12px; }
+  .ritual-viewer-arrow { width: 38px; height: 54px; font-size: 34px; }
+  .ritual-viewer-prev { left: 5px; }
+  .ritual-viewer-next { right: 5px; }
 }
