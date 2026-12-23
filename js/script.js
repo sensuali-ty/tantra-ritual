@@ -358,10 +358,16 @@ document.querySelectorAll('.language-btn').forEach((button) => {
 document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
   const track = carousel.querySelector('.ritual-video-track');
   const cards = Array.from(carousel.querySelectorAll('.ritual-video-card'));
-  const videos = cards.map((card) => card.querySelector('video')).filter(Boolean);
+  const videos = cards.map(card => card.querySelector('video')).filter(Boolean);
   const prev = carousel.querySelector('.ritual-video-prev');
   const next = carousel.querySelector('.ritual-video-next');
   if (!track || !cards.length) return;
+
+  const updateCarouselArrows = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (prev) prev.disabled = track.scrollLeft <= 3;
+    if (next) next.disabled = track.scrollLeft >= maxScroll - 3;
+  };
 
   const moveTrack = (direction) => {
     const current = cards.reduce((best, card, index) => {
@@ -378,12 +384,15 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
 
   if (prev) prev.addEventListener('click', () => moveTrack(-1));
   if (next) next.addEventListener('click', () => moveTrack(1));
+  track.addEventListener('scroll', updateCarouselArrows, { passive: true });
+  window.addEventListener('resize', updateCarouselArrows);
+  requestAnimationFrame(updateCarouselArrows);
 
   const labels = {
-    ru: { close: 'Закрыть видео', previous: 'Предыдущее видео', next: 'Следующее видео' },
-    uk: { close: 'Закрити відео', previous: 'Попереднє відео', next: 'Наступне відео' },
-    en: { close: 'Close video', previous: 'Previous video', next: 'Next video' },
-    ro: { close: 'Închide videoclipul', previous: 'Videoclipul anterior', next: 'Videoclipul următor' }
+    ru: { close: 'Закрыть видео', previous: 'Предыдущее видео', next: 'Следующее видео', open: 'Открыть видео' },
+    uk: { close: 'Закрити відео', previous: 'Попереднє відео', next: 'Наступне відео', open: 'Відкрити відео' },
+    en: { close: 'Close video', previous: 'Previous video', next: 'Next video', open: 'Open video' },
+    ro: { close: 'Închide videoclipul', previous: 'Videoclipul anterior', next: 'Videoclipul următor', open: 'Deschide videoclipul' }
   };
   const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   const copy = labels[lang] || labels.en;
@@ -397,7 +406,7 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
   viewer.innerHTML = `
     <button class="ritual-viewer-close" type="button" aria-label="${copy.close}">×</button>
     <button class="ritual-viewer-arrow ritual-viewer-prev" type="button" aria-label="${copy.previous}">‹</button>
-    <video class="ritual-viewer-video" controls playsinline></video>
+    <video class="ritual-viewer-video" controls playsinline preload="metadata"></video>
     <button class="ritual-viewer-arrow ritual-viewer-next" type="button" aria-label="${copy.next}">›</button>
   `;
   document.body.appendChild(viewer);
@@ -410,13 +419,19 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
   let touchStartX = 0;
   let previousBodyOverflow = '';
 
+  const updateViewerArrows = () => {
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === videos.length - 1;
+  };
+
   const showVideo = (index, shouldPlay = false) => {
-    activeIndex = (index + videos.length) % videos.length;
+    activeIndex = Math.max(0, Math.min(videos.length - 1, index));
     const source = videos[activeIndex].querySelector('source');
     const src = source ? source.src : videos[activeIndex].currentSrc || videos[activeIndex].src;
     viewerVideo.pause();
     viewerVideo.src = src;
     viewerVideo.load();
+    updateViewerArrows();
     if (shouldPlay) {
       const playPromise = viewerVideo.play();
       if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
@@ -440,42 +455,52 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
   };
 
   const changeVideo = (direction) => {
+    if ((direction < 0 && activeIndex === 0) ||
+        (direction > 0 && activeIndex === videos.length - 1)) return;
     const wasPlaying = !viewerVideo.paused && !viewerVideo.ended;
     showVideo(activeIndex + direction, wasPlaying);
   };
 
   cards.forEach((card, index) => {
-    const preview = card.querySelector('video');
-    if (preview) {
-      preview.removeAttribute('controls');
-      preview.setAttribute('tabindex', '0');
-      preview.setAttribute('aria-label', 'Open video');
-      preview.addEventListener('click', () => openViewer(index));
-      preview.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openViewer(index);
-        }
-      });
-    }
+    const preview = videos[index];
+    if (!preview) return;
+    preview.removeAttribute('controls');
+    preview.setAttribute('tabindex', '-1');
+    preview.setAttribute('aria-hidden', 'true');
+    preview.preload = 'none';
+    preview.pause();
+
+    const playButton = document.createElement('button');
+    playButton.className = 'ritual-video-play';
+    playButton.type = 'button';
+    playButton.textContent = '▶';
+    playButton.setAttribute('aria-label', copy.open);
+    card.appendChild(playButton);
+
+    const open = () => openViewer(index);
+    card.addEventListener('click', open);
+    playButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      open();
+    });
   });
 
   closeButton.addEventListener('click', closeViewer);
   previousButton.addEventListener('click', () => changeVideo(-1));
   nextButton.addEventListener('click', () => changeVideo(1));
-  viewer.addEventListener('click', (event) => {
+  viewer.addEventListener('click', event => {
     if (event.target === viewer) closeViewer();
   });
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (viewer.hidden) return;
     if (event.key === 'Escape') closeViewer();
     if (event.key === 'ArrowLeft') changeVideo(-1);
     if (event.key === 'ArrowRight') changeVideo(1);
   });
-  viewer.addEventListener('touchstart', (event) => {
+  viewer.addEventListener('touchstart', event => {
     touchStartX = event.changedTouches[0].clientX;
   }, { passive: true });
-  viewer.addEventListener('touchend', (event) => {
+  viewer.addEventListener('touchend', event => {
     const delta = event.changedTouches[0].clientX - touchStartX;
     if (Math.abs(delta) > 55) changeVideo(delta < 0 ? 1 : -1);
   }, { passive: true });
