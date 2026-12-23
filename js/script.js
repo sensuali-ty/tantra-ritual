@@ -467,14 +467,25 @@ document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
     preview.removeAttribute('controls');
     preview.setAttribute('tabindex', '-1');
     preview.setAttribute('aria-hidden', 'true');
-    preview.preload = 'metadata';
+    preview.preload = 'auto';
+    preview.muted = true;
+    preview.playsInline = true;
     preview.pause();
 
-    // Use a later frame for the gallery thumbnail instead of the often-black opening frame.
+    // Load and decode a visible frame from later in the clip for the thumbnail.
     const seekPreviewFrame = () => {
       if (!Number.isFinite(preview.duration) || preview.duration <= 0) return;
-      const previewTime = Math.min(7, Math.max(0, preview.duration - 0.15));
-      try { preview.currentTime = previewTime; } catch (_) {}
+      const previewTime = Math.min(8, Math.max(0, preview.duration * 0.7));
+      const stopOnFrame = () => {
+        preview.pause();
+        preview.removeEventListener('seeked', stopOnFrame);
+      };
+      preview.addEventListener('seeked', stopOnFrame);
+      try {
+        preview.currentTime = previewTime;
+      } catch (_) {
+        preview.removeEventListener('seeked', stopOnFrame);
+      }
     };
     preview.addEventListener('loadedmetadata', seekPreviewFrame, { once: true });
     if (preview.readyState >= 1) seekPreviewFrame();
