@@ -352,3 +352,47 @@ document.querySelectorAll('.language-btn').forEach((button) => {
   window.addEventListener('scroll', revealAfterScroll, { passive: true });
   revealAfterScroll();
 })();
+
+
+// ===== PORTRAIT VIDEO CAROUSEL — RITUAL PAGES =====
+document.querySelectorAll('.ritual-video-carousel').forEach((carousel) => {
+  const track = carousel.querySelector('.ritual-video-track');
+  const cards = Array.from(carousel.querySelectorAll('.ritual-video-card'));
+  const videos = Array.from(carousel.querySelectorAll('video'));
+  const counter = carousel.parentElement.querySelector('.ritual-video-count');
+  const prev = carousel.querySelector('.ritual-video-prev');
+  const next = carousel.querySelector('.ritual-video-next');
+  if (!track || !cards.length) return;
+
+  const updateCounter = () => {
+    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let nearest = 0;
+    let distance = Infinity;
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const delta = Math.abs(center - cardCenter);
+      if (delta < distance) { distance = delta; nearest = index; }
+    });
+    if (counter) counter.textContent = String(nearest + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+  };
+
+  const move = (direction) => {
+    const current = cards.reduce((best, card, index) => {
+      const d = Math.abs((card.getBoundingClientRect().left + card.offsetWidth / 2) -
+        (track.getBoundingClientRect().left + track.clientWidth / 2));
+      return d < best.distance ? { index, distance: d } : best;
+    }, { index: 0, distance: Infinity }).index;
+    const target = cards[Math.max(0, Math.min(cards.length - 1, current + direction))];
+    if (target) track.scrollTo({ left: target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2, behavior: 'smooth' });
+  };
+
+  if (prev) prev.addEventListener('click', () => move(-1));
+  if (next) next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', updateCounter, { passive: true });
+  window.addEventListener('resize', updateCounter);
+  videos.forEach((video) => video.addEventListener('play', () => {
+    videos.forEach((other) => { if (other !== video) other.pause(); });
+  }));
+  updateCounter();
+});
