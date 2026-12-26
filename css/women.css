@@ -2607,3 +2607,15 @@ body.ritual-page .editorial-text.session-note .expectation-note p {
   .ritual-viewer-prev { left: 5px; }
   .ritual-viewer-next { right: 5px; }
 }
+
+
+/* Keep the closing Ice & Fire editorial text compact, like the biography. */
+.editorial-text.compact-bio p.ice-final {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: clamp(15px, 1.2vw, 18px) !important;
+  line-height: 1.58 !important;
+  color: #403832 !important;
+  letter-spacing: normal;
+  text-align: left;
+}
