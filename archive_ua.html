@@ -83,11 +83,17 @@
 				<p>Публікації виходили регулярно протягом кількох місяців. Після отримання доступу відкривається вся колекція
 					одразу.</p>
 			</div>
-			<div class="archive-calendar-gallery">
+			<div class="archive-gallery-wrap">
+<button class="archive-gallery-arrow" type="button" aria-label="Previous image" onclick="this.nextElementSibling.scrollBy({left:-this.nextElementSibling.clientWidth,behavior:'smooth'})">‹</button>
+<div class="archive-calendar-gallery">
 				<img src="assets/images/archive01.jpg" alt="Календар публікацій">
 				<img src="assets/images/archive02.jpg" alt="Календар публікацій">
 				<img src="assets/images/archive03.jpg" alt="Календар публікацій">
 			</div>
+<button class="archive-gallery-arrow" type="button" aria-label="Next image" onclick="this.previousElementSibling.scrollBy({left:this.previousElementSibling.clientWidth,behavior:'smooth'})">›</button>
+</div>
+<p class="archive-gallery-hint">Гортай фотографії стрілками або свайпом</p>
+
 		</section>
 
 		<section class="archive-inside">
