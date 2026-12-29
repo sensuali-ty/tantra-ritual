@@ -74,7 +74,12 @@
   }
 
   const revealAfterScroll = () => {
-    if (window.scrollY < 240) return;
+    const firstTwoBlocks = Array.from(document.querySelectorAll('main > section')).slice(0, 2);
+    const revealAt = firstTwoBlocks.length === 2
+      ? firstTwoBlocks[1].offsetTop + firstTwoBlocks[1].offsetHeight
+      : window.innerHeight * 2;
+
+    if (window.scrollY < revealAt) return;
     showTeaser();
     window.removeEventListener('scroll', revealAfterScroll);
   };
