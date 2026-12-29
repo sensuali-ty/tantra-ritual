@@ -66,9 +66,15 @@
 				<p>Publicațiile au fost adăugate regulat timp de câteva luni. După achiziție, întreaga colecție devine
 					disponibilă imediat.</p>
 			</div>
-			<div class="archive-calendar-gallery"><img src="assets/images/archive01.jpg" alt="Calendarul publicațiilor"><img
+			<div class="archive-gallery-wrap">
+<button class="archive-gallery-arrow" type="button" aria-label="Previous image" onclick="this.nextElementSibling.scrollBy({left:-this.nextElementSibling.clientWidth,behavior:'smooth'})">‹</button>
+<div class="archive-calendar-gallery"><img src="assets/images/archive01.jpg" alt="Calendarul publicațiilor"><img
 					src="assets/images/archive02.jpg" alt="Calendarul publicațiilor">
 				<img src="assets/images/archive03.jpg" alt="Calendarul publicațiilor"></div>
+<button class="archive-gallery-arrow" type="button" aria-label="Next image" onclick="this.previousElementSibling.scrollBy({left:this.previousElementSibling.clientWidth,behavior:'smooth'})">›</button>
+</div>
+<p class="archive-gallery-hint">Răsfoiește cu săgețile sau prin glisare</p>
+
 		</section>
 		<section class="archive-inside">
 			<div class="archive-section-title">
