@@ -669,3 +669,36 @@ body {
     border-radius: 16px;
   }
 }
+
+
+/* ===== Horizontal archive timeline gallery ===== */
+.archive-calendar-gallery {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+}
+
+.archive-calendar-gallery img {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  scroll-snap-align: start;
+  object-fit: contain;
+}
+
+.archive-calendar-gallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.archive-calendar-gallery::-webkit-scrollbar-thumb {
+  background: rgba(36, 24, 18, 0.28);
+  border-radius: 999px;
+}
