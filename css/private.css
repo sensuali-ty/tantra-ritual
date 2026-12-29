@@ -702,3 +702,47 @@ body {
   background: rgba(36, 24, 18, 0.28);
   border-radius: 999px;
 }
+
+
+/* ===== Archive gallery navigation ===== */
+.archive-gallery-wrap {
+  max-width: 1050px;
+  margin: 60px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.archive-gallery-wrap .archive-calendar-gallery {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.archive-gallery-arrow {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(73, 48, 35, .28);
+  border-radius: 50%;
+  background: rgba(255, 250, 245, .94);
+  color: #493023;
+  font: inherit;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,0,0,.10);
+}
+.archive-gallery-hint {
+  margin: 14px auto 0;
+  text-align: center;
+  color: rgba(73, 48, 35, .78);
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+@media (max-width: 600px) {
+  .archive-gallery-wrap { gap: 8px; margin-top: 32px; }
+  .archive-gallery-arrow { flex-basis: 34px; width: 34px; height: 34px; font-size: 27px; }
+  .archive-gallery-wrap .archive-calendar-gallery { gap: 12px; }
+}
