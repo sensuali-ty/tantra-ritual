@@ -285,7 +285,7 @@ document.querySelectorAll('.language-btn').forEach((button) => {
   const content = copy[language];
   if (!content) return;
 
-  const dismissedKey = 'tantraArchiveTeaserDismissed';
+  const dismissedKey = `tantraArchiveTeaserDismissed:${window.location.pathname}`;
   const teaser = document.createElement('section');
   teaser.className = 'archive-teaser';
   teaser.hidden = true;
